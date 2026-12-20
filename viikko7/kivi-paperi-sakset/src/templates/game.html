@@ -19,30 +19,37 @@
         </section>
       {% endif %}
 
-      {% if mode == "a" %}
-        <form class="player-form" action="{{ url_for('play_round') }}" method="post">
-          {% for field, player in [("player1_choice", "Player 1"), ("player2_choice", "Player 2")] %}
-            <fieldset>
-              <legend>{{ player }} choice</legend>
-              <div class="radio-choices">
-                {% for value, label in choices.items() %}
-                  <label>
-                    <input type="radio" name="{{ field }}" value="{{ value }}" required>
-                    {{ label }}
-                  </label>
-                {% endfor %}
-              </div>
-            </fieldset>
-          {% endfor %}
-          <button type="submit">Play round</button>
-        </form>
+      {% if game_over %}
+        <section class="result" aria-live="polite">
+          <h2>{{ winner }} wins the game!</h2>
+          <p>First to {{ winning_score }} wins.</p>
+        </section>
       {% else %}
-        <p>Choose your move.</p>
-        <form class="choices" action="{{ url_for('play_round') }}" method="post">
-          <button type="submit" name="choice" value="k">✊ Rock</button>
-          <button type="submit" name="choice" value="p">✋ Paper</button>
-          <button type="submit" name="choice" value="s">✌️ Scissors</button>
-        </form>
+        {% if mode == "a" %}
+          <form class="player-form" action="{{ url_for('play_round') }}" method="post">
+            {% for field, player in [("player1_choice", "Player 1"), ("player2_choice", "Player 2")] %}
+              <fieldset>
+                <legend>{{ player }} choice</legend>
+                <div class="radio-choices">
+                  {% for value, label in choices.items() %}
+                    <label>
+                      <input type="radio" name="{{ field }}" value="{{ value }}" required>
+                      {{ label }}
+                    </label>
+                  {% endfor %}
+                </div>
+              </fieldset>
+            {% endfor %}
+            <button type="submit">Play round</button>
+          </form>
+        {% else %}
+          <p>Choose your move.</p>
+          <form class="choices" action="{{ url_for('play_round') }}" method="post">
+            <button type="submit" name="choice" value="k">✊ Rock</button>
+            <button type="submit" name="choice" value="p">✋ Paper</button>
+            <button type="submit" name="choice" value="s">✌️ Scissors</button>
+          </form>
+        {% endif %}
       {% endif %}
 
       <section class="score" aria-label="Score">

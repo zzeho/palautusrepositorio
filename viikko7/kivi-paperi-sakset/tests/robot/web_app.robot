@@ -53,6 +53,37 @@ Improved AI Reuses Its Move History
     ${response}=    POST On Session    ${SESSION_ALIAS}    /play    data=${choice}
     Should Contain    ${response.text}    It is a draw!
 
+First Player Wins At Five
+    ${mode}=    Create Dictionary    mode=b
+    POST On Session    ${SESSION_ALIAS}    /start    data=${mode}
+
+    FOR    ${move}    IN    s    k    p    s    k
+        ${choice}=    Create Dictionary    choice=${move}
+        ${response}=    POST On Session    ${SESSION_ALIAS}    /play    data=${choice}
+    END
+
+    Should Contain    ${response.text}    Player 1 wins the game!
+    Should Contain    ${response.text}    Player 1</span><strong>5</strong>
+    Should Not Contain    ${response.text}    action="/play"
+
+    ${choice}=    Create Dictionary    choice=k
+    ${response}=    POST On Session    ${SESSION_ALIAS}    /play    data=${choice}
+    Should Contain    ${response.text}    Player 1</span><strong>5</strong>
+    Should Not Contain    ${response.text}    action="/play"
+
+Second Player Wins At Five
+    ${mode}=    Create Dictionary    mode=b
+    POST On Session    ${SESSION_ALIAS}    /start    data=${mode}
+
+    FOR    ${move}    IN    k    p    s    k    p
+        ${choice}=    Create Dictionary    choice=${move}
+        ${response}=    POST On Session    ${SESSION_ALIAS}    /play    data=${choice}
+    END
+
+    Should Contain    ${response.text}    Computer wins the game!
+    Should Contain    ${response.text}    Computer</span><strong>5</strong>
+    Should Not Contain    ${response.text}    action="/play"
+
 *** Keywords ***
 Create API Session
     Create Session    ${SESSION_ALIAS}    ${BASE_URL}
