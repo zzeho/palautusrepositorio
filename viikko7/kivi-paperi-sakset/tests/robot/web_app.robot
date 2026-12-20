@@ -1,5 +1,6 @@
 *** Settings ***
 Library           RequestsLibrary
+Library           String
 Test Setup        Create API Session
 Test Teardown     Delete All Sessions
 
@@ -26,6 +27,23 @@ Human Players Can Play A Round
     ${response}=    POST On Session    ${SESSION_ALIAS}    /play    data=${choices}
     Should Contain    ${response.text}    Player 1 wins this round!
     Should Contain    ${response.text}    Player 1</span><strong>1</strong>
+
+Game Page Shows Only The Previous Five Moves Per Player
+    ${mode}=    Create Dictionary    mode=a
+    POST On Session    ${SESSION_ALIAS}    /start    data=${mode}
+
+    ${choices}=    Create Dictionary    player1_choice=s    player2_choice=p
+    POST On Session    ${SESSION_ALIAS}    /play    data=${choices}
+    ${choices}=    Create Dictionary    player1_choice=k    player2_choice=k
+    FOR    ${round}    IN RANGE    5
+        ${response}=    POST On Session    ${SESSION_ALIAS}    /play    data=${choices}
+    END
+
+    Should Contain    ${response.text}    Previous five moves
+    ${rock_count}=    Get Count    ${response.text}    <li>Rock</li>
+    Should Be Equal As Integers    ${rock_count}    10
+    Should Not Contain    ${response.text}    <li>Scissors</li>
+    Should Not Contain    ${response.text}    <li>Paper</li>
 
 Simple AI Uses Its Original Move Sequence
     ${mode}=    Create Dictionary    mode=b

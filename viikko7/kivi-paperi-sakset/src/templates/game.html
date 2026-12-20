@@ -57,6 +57,32 @@
         <div><span>Draws</span><strong>{{ score.draws }}</strong></div>
         <div><span>{{ second_player }}</span><strong>{{ score.player2 }}</strong></div>
       </section>
+
+      <section class="move-history" aria-label="Previous five moves">
+        <h2>Previous five moves <small>Most recent first</small></h2>
+        <div class="history-columns">
+          <div>
+            <h3>Player 1</h3>
+            <ol>
+              {% for move_pair in recent_moves|reverse %}
+                <li>{{ move_pair.player1 }}</li>
+              {% else %}
+                <li>No moves yet</li>
+              {% endfor %}
+            </ol>
+          </div>
+          <div>
+            <h3>{{ second_player }}</h3>
+            <ol>
+              {% for move_pair in recent_moves|reverse %}
+                <li>{{ move_pair.player2 }}</li>
+              {% else %}
+                <li>No moves yet</li>
+              {% endfor %}
+            </ol>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>

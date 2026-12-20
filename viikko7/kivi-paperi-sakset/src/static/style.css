@@ -152,6 +152,53 @@ legend {
   font-size: 22px;
 }
 
+.move-history {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e8ede7;
+  text-align: left;
+}
+
+.move-history > h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.move-history small {
+  color: #68766d;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.history-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.history-columns > div {
+  padding: 12px;
+  border-radius: 8px;
+  background: #f7faf6;
+}
+
+.history-columns h3 {
+  margin: 0;
+  color: #285d3c;
+  font-size: 14px;
+}
+
+.history-columns ol {
+  margin: 8px 0 0;
+  padding-left: 22px;
+  color: #58665c;
+  font-size: 13px;
+}
+
+.history-columns li {
+  padding: 2px 0;
+}
+
 @media (max-width: 420px) {
   .game {
     padding: 26px 18px;

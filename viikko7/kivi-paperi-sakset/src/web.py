@@ -40,6 +40,7 @@ def start_game():
     session["mode"] = mode
     session["score"] = INITIAL_SCORE.copy()
     session["player_moves"] = []
+    session["recent_moves"] = []
     return redirect(url_for("game"))
 
 
@@ -65,6 +66,7 @@ def game():
         second_player=second_player,
         score=score,
         last_round=session.get("last_round"),
+        recent_moves=session.get("recent_moves", []),
         game_over=game_over,
         winner=winner,
         winning_score=WINNING_SCORE,
@@ -140,6 +142,10 @@ def play_round():
         "player2": CHOICES[second_choice],
         "message": result,
     }
+    session["recent_moves"] = (
+        session.get("recent_moves", [])
+        + [{"player1": CHOICES[first_choice], "player2": CHOICES[second_choice]}]
+    )[-5:]
 
     return redirect(url_for("game"))
 
