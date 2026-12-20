@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="game">
+      <h1>Rock Paper Scissors</h1>
+      <p>Choose a game mode to start.</p>
+
+      <div class="mode-list">
+        <form action="{{ url_for('start_game') }}" method="post">
+          <button class="mode-button" type="submit" name="mode" value="a">
+            Player vs Player
+          </button>
+        </form>
+        <form action="{{ url_for('start_game') }}" method="post">
+          <button class="mode-button" type="submit" name="mode" value="b">
+            Player vs AI
+          </button>
+        </form>
+        <form action="{{ url_for('start_game') }}" method="post">
+          <button class="mode-button" type="submit" name="mode" value="c">
+            Player vs Improved AI
+          </button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

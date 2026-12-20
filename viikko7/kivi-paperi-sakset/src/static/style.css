@@ -1,0 +1,176 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px;
+  place-items: center;
+  background: #f3f6f1;
+  color: #23332a;
+  font-family: system-ui, sans-serif;
+}
+
+.game {
+  width: min(100%, 560px);
+  padding: 36px;
+  border: 1px solid #e0e8df;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 12px 36px rgb(34 58 39 / 8%);
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  color: #285d3c;
+  font-size: clamp(28px, 7vw, 40px);
+}
+
+.game > p {
+  margin: 10px 0 28px;
+  color: #68766d;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.mode-list {
+  display: grid;
+  gap: 12px;
+}
+
+.mode-button {
+  width: 100%;
+}
+
+button {
+  min-width: 135px;
+  padding: 14px 18px;
+  border: 1px solid #d5e2d6;
+  border-radius: 10px;
+  background: #f7faf6;
+  color: #285d3c;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+
+button:hover,
+button:focus-visible {
+  border-color: #4e8a60;
+  background: #edf5ed;
+}
+
+button:focus-visible {
+  outline: 3px solid #b9d8bd;
+  outline-offset: 2px;
+}
+
+.result {
+  margin: 0 0 22px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #f2f7f1;
+}
+
+.result h2 {
+  margin: 0 0 6px;
+  color: #285d3c;
+  font-size: 19px;
+}
+
+.result p {
+  margin: 0;
+  color: #58665c;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #285d3c;
+}
+
+.player-form {
+  display: grid;
+  gap: 16px;
+}
+
+fieldset {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #d5e2d6;
+  border-radius: 10px;
+}
+
+legend {
+  padding: 0 6px;
+  color: #285d3c;
+  font-weight: 650;
+}
+
+.radio-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.radio-choices label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.score {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #e8ede7;
+}
+
+.score div {
+  display: grid;
+  gap: 4px;
+}
+
+.score span {
+  color: #68766d;
+  font-size: 13px;
+}
+
+.score strong {
+  font-size: 22px;
+}
+
+@media (max-width: 420px) {
+  .game {
+    padding: 26px 18px;
+  }
+
+  .choices {
+    flex-direction: column;
+  }
+
+  .choices button {
+    width: 100%;
+  }
+
+  .radio-choices {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .score {
+    gap: 26px;
+  }
+}

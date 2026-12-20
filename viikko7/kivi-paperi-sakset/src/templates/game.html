@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ mode_name }} - Rock Paper Scissors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="game">
+      <a class="back-link" href="{{ url_for('home') }}">Choose a different mode</a>
+      <h1>{{ mode_name }}</h1>
+
+      {% if last_round %}
+        <section class="result" aria-live="polite">
+          <h2>{{ last_round.message }}</h2>
+          <p>Player 1 chose <strong>{{ last_round.player1 }}</strong>.
+            {{ second_player }} chose <strong>{{ last_round.player2 }}</strong>.</p>
+        </section>
+      {% endif %}
+
+      {% if mode == "a" %}
+        <form class="player-form" action="{{ url_for('play_round') }}" method="post">
+          {% for field, player in [("player1_choice", "Player 1"), ("player2_choice", "Player 2")] %}
+            <fieldset>
+              <legend>{{ player }} choice</legend>
+              <div class="radio-choices">
+                {% for value, label in choices.items() %}
+                  <label>
+                    <input type="radio" name="{{ field }}" value="{{ value }}" required>
+                    {{ label }}
+                  </label>
+                {% endfor %}
+              </div>
+            </fieldset>
+          {% endfor %}
+          <button type="submit">Play round</button>
+        </form>
+      {% else %}
+        <p>Choose your move.</p>
+        <form class="choices" action="{{ url_for('play_round') }}" method="post">
+          <button type="submit" name="choice" value="k">✊ Rock</button>
+          <button type="submit" name="choice" value="p">✋ Paper</button>
+          <button type="submit" name="choice" value="s">✌️ Scissors</button>
+        </form>
+      {% endif %}
+
+      <section class="score" aria-label="Score">
+        <div><span>Player 1</span><strong>{{ score.player1 }}</strong></div>
+        <div><span>Draws</span><strong>{{ score.draws }}</strong></div>
+        <div><span>{{ second_player }}</span><strong>{{ score.player2 }}</strong></div>
+      </section>
+    </main>
+  </body>
+</html>
