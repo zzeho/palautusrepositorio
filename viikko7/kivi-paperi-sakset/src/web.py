@@ -19,7 +19,7 @@ GAME_MODES = {
     "c": "Player vs Improved AI",
 }
 INITIAL_SCORE = {"player1": 0, "player2": 0, "draws": 0}
-WINNING_SCORE = 5
+WINNING_SCORE = 3
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", secrets.token_hex(32))
@@ -53,7 +53,8 @@ def game():
     second_player = "Player 2" if mode == "a" else "Computer"
     score = session.get("score", INITIAL_SCORE)
     game_over = (
-        score["player1"] >= WINNING_SCORE or score["player2"] >= WINNING_SCORE
+        max(score["player1"], score["player2"]) >= WINNING_SCORE
+            and abs(score["player1"] - score["player2"]) >= 2
     )
     winner = None
     if game_over:
@@ -97,7 +98,10 @@ def play_round():
         type(score.get(key)) is not int for key in INITIAL_SCORE
     ):
         abort(400, description="Invalid game score. Start a new session.")
-    if score["player1"] >= WINNING_SCORE or score["player2"] >= WINNING_SCORE:
+    if (
+        max(score["player1"], score["player2"]) >= WINNING_SCORE
+            and abs(score["player1"] - score["player2"]) >= 2
+    ):
         return redirect(url_for("game"))
 
     if mode == "a":
